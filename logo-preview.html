@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logo header preview — option-04</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+      /* ===== preview-page-only styles (not part of the real site) ===== */
+      .variant {
+        position: relative;
+        z-index: 2;
+        max-width: 960px;
+        margin: 24px auto;
+      }
+      .variant-label {
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        margin: 0 0 8px 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .variant-label b { color: var(--green); }
+      .variant .terminal { margin: 0; }
+
+      /* --- Variant A: small logo in the terminal bar --- */
+      .logo-bar {
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+        display: block;
+      }
+
+      /* --- Variant B: logo next to the photo --- */
+      .profile-logo-wrap {
+        flex-shrink: 0;
+      }
+      .profile-logo {
+        width: 90px;
+        height: 90px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        display: block;
+        transition: border-color 0.3s;
+      }
+      .profile-logo:hover { border-color: var(--green); }
+
+      /* --- Variant C: logo as the avatar --- */
+      .profile-logo.avatar {
+        width: 90px;
+        height: 90px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <canvas id="matrix-bg"></canvas>
+    <div class="scanline"></div>
+
+    <!-- ============ Variant A: logo in the terminal bar ============ -->
+    <div class="variant">
+      <p class="variant-label"><b>A</b> · logo in the terminal bar (like a favicon, next to the title)</p>
+      <div class="terminal">
+        <header class="terminal-bar">
+          <img class="logo-bar" src="images/logo.svg" alt="AP logo" />
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">allan@dev:~</span>
+          <span class="terminal-tab">portfolio</span>
+        </header>
+        <main class="terminal-body">
+          <section class="profile">
+            <div class="profile-photo-wrap">
+              <img class="profile-photo" src="images/allan.jpg" alt="Allan Pinheiro" />
+            </div>
+            <div class="profile-info">
+              <h1 class="profile-name">Allan Pinheiro</h1>
+              <p class="profile-role">Javascript / Node / React Senior Developer</p>
+              <p class="profile-exp">Developing software for over 10 years</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============ Variant B: logo next to the photo ============ -->
+    <div class="variant">
+      <p class="variant-label"><b>B</b> · logo next to the profile photo</p>
+      <div class="terminal">
+        <header class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">allan@dev:~</span>
+          <span class="terminal-tab">portfolio</span>
+        </header>
+        <main class="terminal-body">
+          <section class="profile">
+            <div class="profile-photo-wrap">
+              <img class="profile-photo" src="images/allan.jpg" alt="Allan Pinheiro" />
+            </div>
+            <div class="profile-logo-wrap">
+              <img class="profile-logo" src="images/logo.svg" alt="AP logo" />
+            </div>
+            <div class="profile-info">
+              <h1 class="profile-name">Allan Pinheiro</h1>
+              <p class="profile-role">Javascript / Node / React Senior Developer</p>
+              <p class="profile-exp">Developing software for over 10 years</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============ Variant C: logo as the avatar (replaces photo) ============ -->
+    <div class="variant">
+      <p class="variant-label"><b>C</b> · logo as the avatar (replaces the photo)</p>
+      <div class="terminal">
+        <header class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">allan@dev:~</span>
+          <span class="terminal-tab">portfolio</span>
+        </header>
+        <main class="terminal-body">
+          <section class="profile">
+            <div class="profile-photo-wrap">
+              <img class="profile-logo avatar" src="images/logo.svg" alt="AP logo" />
+            </div>
+            <div class="profile-info">
+              <h1 class="profile-name">Allan Pinheiro</h1>
+              <p class="profile-role">Javascript / Node / React Senior Developer</p>
+              <p class="profile-exp">Developing software for over 10 years</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============ Variant D: detailed logo next to the photo ============ -->
+    <div class="variant">
+      <p class="variant-label"><b>D</b> · detailed variant (with <b>$ _</b> line) next to the photo</p>
+      <div class="terminal">
+        <header class="terminal-bar">
+          <div class="terminal-dots">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <span class="terminal-title">allan@dev:~</span>
+          <span class="terminal-tab">portfolio</span>
+        </header>
+        <main class="terminal-body">
+          <section class="profile">
+            <div class="profile-photo-wrap">
+              <img class="profile-photo" src="images/allan.jpg" alt="Allan Pinheiro" />
+            </div>
+            <div class="profile-logo-wrap">
+              <img class="profile-logo" src="images/logo-detailed.svg" alt="AP logo" />
+            </div>
+            <div class="profile-info">
+              <h1 class="profile-name">Allan Pinheiro</h1>
+              <p class="profile-role">Javascript / Node / React Senior Developer</p>
+              <p class="profile-exp">Developing software for over 10 years</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // Same matrix rain as the real site, for a faithful preview.
+      (function initMatrix(canvas) {
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const chars = "アイウエオカキクケコサシスセソタチツテト0123456789ABCDEF{}[]()<>/\\|";
+        const fontSize = 14;
+        const columns = Math.floor(canvas.width / fontSize);
+        const drops = Array(columns).fill(1);
+        function draw() {
+          ctx.fillStyle = "rgba(10, 10, 10, 0.06)";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = "#00ff4118";
+          ctx.font = fontSize + "px monospace";
+          for (let i = 0; i < drops.length; i++) {
+            const char = chars[Math.floor(Math.random() * chars.length)];
+            ctx.fillText(char, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+          }
+        }
+        setInterval(draw, 50);
+        window.addEventListener("resize", () => {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        });
+      })(document.getElementById("matrix-bg"));
+    </script>
+  </body>
+</html>

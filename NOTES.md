@@ -7,3 +7,42 @@
 - Portfolio site, served from homelab (Docker: nginx web + node checker + cloudflared tunnel) behind Cloudflare.
 - Deploy target: `DEPLOY_HOST` in untracked `.env` (never hardcode in repo).
 - Tests: `pnpm test` (node --test). Build: `pnpm build`.
+
+## 3D hero logo (in progress — local testing)
+- Goal: floating/animated 3D version of the option-04 logo (from github.com/allanhal/logo-lab,
+  `option-04-3d-elements.html`) on the right side of the hero.
+- Done locally (NOT committed/deployed yet — user is testing):
+  - `vendor/three.module.min.js` — Three.js r0.160.0 vendored (same version as logo-lab page).
+  - `logo3d.js` — ES module ported from the logo-lab page: traces `>`/`AP` glyphs from the
+    system monospace font (Moore boundary tracing), extrudes them, glowing blinking cursor bar.
+    Adaptations: ambient float/sway animation (no orbit controls), transparent background,
+    `prefers-reduced-motion` support, flat 2D blinking-cursor fallback if WebGL/tracing fails.
+  - `index.html` — hero split into `#profile-main` (photo + info, rendered by index.js) and
+    `.hero-logo-wrap` with `<canvas id="logo3d">`; loads `logo3d.js` as a module.
+  - `index.css` — `.profile-main` flex wrapper; logo 230x230 on the right; hidden on mobile (<=600px).
+  - `build.mjs` — includes `logo3d.js` + collects `vendor/` (missing dirs tolerated).
+  - `build.test.mjs` — fixture now copies `logo3d.js`.
+  - `logo-preview.html` + `images/logo.svg`, `images/logo-detailed.svg` — static SVG variants
+    page for reference (not part of the build/deploy).
+- Local test: `python3 -m http.server 8000` in this dir -> http://localhost:8000/
+- BUG FOUND & FIXED: ported `smooth()` had `q[0]` instead of `q[1]` in the Y component
+  (corrupted all glyph Y coords -> malformed "AP"). Verified the fix by running the original
+  page's `traceGlyphShapes` and the port side-by-side in headless Chrome and diffing the
+  serialized shape data: byte-identical (3 letters, 2 holes, 2000/2776/2356 pts).
+- TEST SUITE (2026-02-14): `node --test` -> 20 tests, all pass (~2.5s):
+  * `logo3d.test.mjs` — unit: smooth() regression for the q[0]/q[1] bug class (component
+    ranges, exact values, mean preservation, bounds), signedArea, toWorld, static wiring
+    (index.html canvas/script, index.css 90px + mobile hide, vendor import path, three r160).
+    Requires logo3d.js exports + Node guards (done: exports smooth/signedArea/toWorld/
+    traceGlyphShapes/mountLogo3D; window.__logo3d status hook; typeof-document guards).
+  * `browser.test.mjs` — screen tests via spawned headless Chrome (playwright cache or
+    /Applications; skipped if none) + local static server:
+    1. geometry-harness.html: port vs verbatim logo-lab original (harness/
+       logo-lab-trace-reference.js, DO NOT EDIT) must be byte-identical; real-three path
+       must give 3 letters/2 holes; point counts [2000,2776,2356] pinned.
+    2. site-harness.html: real index.html in iframe must boot, render hero, mount logo.
+       Headless needs `--enable-unsafe-swiftshader` for WebGL (verified: status=webgl).
+  * `build.test.mjs` — added: dist ships logo3d.js + vendor/three, dynamic import stays
+    relative (resolves inside hashed dir), script tag rewritten.
+  * Harnesses live in `harness/` (NOT test/ — node --test would treat them as test files).
+- Next: security audit (security-audit skill), then commit + `pnpm ship`.

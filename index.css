@@ -233,6 +233,28 @@ a {
   text-shadow: 0 0 6px var(--green-glow);
 }
 
+/* ===== Hero 3D logo (right side) ===== */
+.profile-main {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-logo-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#logo3d {
+  width: 90px;
+  height: 90px;
+  display: block;
+}
+
 /* ===== Section Header ===== */
 .section-header {
   font-size: 0.82rem;
@@ -443,6 +465,15 @@ a {
   .profile {
     flex-direction: column;
     text-align: center;
+  }
+
+  .profile-main {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-logo-wrap {
+    display: none;
   }
 
   .profile-links {

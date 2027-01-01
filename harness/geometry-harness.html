@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  Geometry screen test harness (driven by browser.test.mjs via headless Chrome).
+
+  Invariant under test: the ported traceGlyphShapes in /logo3d.js must produce
+  BYTE-IDENTICAL traced geometry to the verbatim logo-lab original kept in
+  logo-lab-trace-reference.js, when run in the same browser engine.
+
+  Both implementations are run against the same THREE stub (which records the
+  points handed to Shape/Path constructors — exactly the tracing output). The
+  port is additionally run against the real vendored three.js to prove the
+  production path (letters/holes/topology) works with the real library.
+
+  Results are written as JSON into <pre id="out"> for --dump-dom extraction.
+-->
+<html>
+  <body>
+    <pre id="out">PENDING</pre>
+    <script>
+      // Globals the logo-lab reference implementation expects.
+      var FACE = 1024;
+      var K = FACE / 240;
+      var S = 1 / 60;
+      var Vector2Stub = class Vector2 {
+        constructor(x, y) {
+          this.x = x;
+          this.y = y;
+        }
+      };
+      var PathStub = class Path {
+        constructor(points) {
+          this.points = points || [];
+        }
+      };
+      var ShapeStub = class Shape {
+        constructor(points) {
+          this.points = points || [];
+          this.holes = [];
+        }
+      };
+      var THREE = { Vector2: Vector2Stub, Path: PathStub, Shape: ShapeStub };
+      globalThis.THREE = THREE;
+    </script>
+    <script src="logo-lab-trace-reference.js"></script>
+    <script type="module">
+      import * as realThree from "../vendor/three.module.min.js";
+      import { traceGlyphShapes as portTrace } from "../logo3d.js";
+
+      function serialize(result) {
+        return {
+          letters: result.letters,
+          holes: result.holes,
+          shapes: result.built.map((b) => ({
+            green: b.green,
+            outer: b.shape.points.map((p) => [p.x, p.y]),
+            holeCounts: b.shape.holes.length,
+            holes: b.shape.holes.map((h) => h.points.map((p) => [p.x, p.y])),
+          })),
+        };
+      }
+
+      const out = document.getElementById("out");
+      try {
+        const reference = serialize(globalThis.traceGlyphShapes());
+        const port = serialize(portTrace(globalThis.THREE));
+        const real = portTrace(realThree);
+        out.textContent = JSON.stringify({
+          verdict: JSON.stringify(reference) === JSON.stringify(port) ? "IDENTICAL" : "DIFFERENT",
+          reference,
+          port,
+          realThree: { letters: real.letters, holes: real.holes, built: real.built.length },
+        });
+      } catch (err) {
+        out.textContent = JSON.stringify({
+          verdict: "ERROR",
+          error: String((err && err.stack) || err),
+        });
+      }
+    </script>
+  </body>
+</html>

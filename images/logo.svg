@@ -1,0 +1,10 @@
+<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <rect width="240" height="240" rx="28" fill="#0a0e12"/>
+  <rect x="16" y="30" width="208" height="180" rx="12" fill="#161b22" stroke="#30363d" stroke-width="3"/>
+  <rect x="16" y="30" width="208" height="30" rx="12" fill="#21262d"/>
+  <circle cx="34" cy="45" r="6" fill="#7ee787"/>
+  <circle cx="50" cy="45" r="6" fill="#56d364"/>
+  <circle cx="66" cy="45" r="6" fill="#484f58"/>
+  <text x="32" y="150" font-family="ui-monospace,Consolas,monospace" font-size="60" font-weight="700"><tspan fill="#7ee787">&gt;</tspan><tspan fill="#e6edf3">AP</tspan></text>
+  <rect x="146" y="106" width="20" height="46" fill="#7ee787"/>
+</svg>

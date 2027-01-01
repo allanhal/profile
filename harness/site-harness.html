@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  Site screen test harness (driven by browser.test.mjs via headless Chrome).
+
+  Loads the REAL index.html in a same-origin iframe, waits for the boot
+  sequence + profile render + 3D logo mount (window.__logo3d status hook set
+  by logo3d.js), and reports everything into <pre id="out"> as
+  "RESULT:<json>" for --dump-dom extraction.
+
+  Asserted by browser.test.mjs: iframe loads, boot completes, content becomes
+  visible, hero renders (photo + name), logo canvas sits in .hero-logo-wrap,
+  and the logo reports a mount status (webgl with 3 letters / 2 holes, or the
+  flat fallback with a reason).
+-->
+<html>
+  <body>
+    <pre id="out">PENDING</pre>
+    <script>
+      const out = document.getElementById("out");
+      const report = {
+        iframeLoaded: false,
+        bootCompleted: false,
+        contentVisible: false,
+        profileMain: { exists: false, hasPhoto: false, hasName: false, childCount: 0 },
+        logoCanvas: { exists: false, inWrap: false, width: 0, height: 0 },
+        logo3d: null,
+        harnessErrors: [],
+      };
+      window.addEventListener("error", (event) => report.harnessErrors.push(String(event.message)));
+
+      const iframe = document.createElement("iframe");
+      iframe.style.width = "1280px";
+      iframe.style.height = "900px";
+      iframe.src = "../index.html";
+      document.body.appendChild(iframe);
+
+      let polls = 0;
+      const MAX_POLLS = 400;
+
+      iframe.addEventListener("load", () => {
+        report.iframeLoaded = true;
+        poll();
+      });
+
+      function poll() {
+        let doc, win;
+        try {
+          doc = iframe.contentDocument;
+          win = iframe.contentWindow;
+        } catch (err) {
+          report.harnessErrors.push("iframe access: " + err.message);
+          return finish();
+        }
+
+        const content = doc && doc.getElementById("content");
+        const boot = doc && doc.getElementById("boot-sequence");
+        const profileMain = doc && doc.getElementById("profile-main");
+        const canvas = doc && doc.getElementById("logo3d");
+        const wrap = doc && doc.querySelector(".hero-logo-wrap");
+
+        report.bootCompleted = !!(boot && boot.children.length > 0);
+        report.contentVisible = !!(content && content.style.display !== "none");
+
+        if (profileMain) {
+          report.profileMain = {
+            exists: true,
+            hasPhoto: !!profileMain.querySelector('img[src*="allan"]'),
+            hasName: /allan/i.test(profileMain.textContent || ""),
+            childCount: profileMain.children.length,
+          };
+        }
+        if (canvas) {
+          report.logoCanvas = {
+            exists: true,
+            inWrap: !!(wrap && wrap.contains(canvas)),
+            width: canvas.width,
+            height: canvas.height,
+          };
+        }
+        report.logo3d = win && win.__logo3d ? win.__logo3d : null;
+
+        const done =
+          report.iframeLoaded &&
+          report.contentVisible &&
+          report.profileMain.exists &&
+          report.profileMain.hasPhoto &&
+          report.logo3d;
+
+        if (done || ++polls >= MAX_POLLS) return finish();
+        setTimeout(poll, 150);
+      }
+
+      function finish() {
+        out.textContent = "RESULT:" + JSON.stringify(report);
+      }
+    </script>
+  </body>
+</html>

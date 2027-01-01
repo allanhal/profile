@@ -64,7 +64,7 @@ function runBootSequence(data) {
 
 // ===== Render Profile =====
 function renderProfile(data) {
-  const el = document.getElementById("profile");
+  const el = document.getElementById("profile-main");
 
   const linksHtml = data.social
     .map((s) => `<a href="${s.url}" target="_blank" class="profile-link">[${s.label}]</a>`)

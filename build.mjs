@@ -4,9 +4,16 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 export async function buildSite(source, destination, revision = "unknown") {
-  const files = ["index.html", "index.css", "index.js", "data.json"];
+  const files = ["index.html", "index.css", "index.js", "logo3d.js", "data.json"];
   async function collect(directory) {
-    for (const entry of await readdir(join(source, directory), { withFileTypes: true })) {
+    let entries;
+    try {
+      entries = await readdir(join(source, directory), { withFileTypes: true });
+    } catch (err) {
+      if (err.code === "ENOENT") return; // optional directory (e.g. vendor)
+      throw err;
+    }
+    for (const entry of entries) {
       if (entry.name.startsWith(".")) continue;
       const path = `${directory}/${entry.name}`;
       if (entry.isDirectory()) await collect(path);
@@ -14,6 +21,7 @@ export async function buildSite(source, destination, revision = "unknown") {
     }
   }
   await collect("images");
+  await collect("vendor");
   files.sort();
   const contents = new Map(await Promise.all(files.map(async (path) => [path, await readFile(join(source, path))])));
   const hash = createHash("sha256").update(revision).update(await readFile(fileURLToPath(import.meta.url)));
