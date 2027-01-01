@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-host="${1:-server}"
+# Deployment target comes from the untracked .env (DEPLOY_HOST=...), an
+# argument, or the "server" ssh alias -- never hardcoded in the repo.
+if [[ -z "${DEPLOY_HOST:-}" && -f "$(dirname "$0")/.env" ]]; then
+  DEPLOY_HOST="$(sed -n 's/^DEPLOY_HOST=//p' "$(dirname "$0")/.env" | tail -1)"
+fi
+host="${1:-${DEPLOY_HOST:-server}}"
 cd "$(dirname "$0")"
 revision="$(git rev-parse --short HEAD)"
 if [[ -n "$(git status --porcelain)" ]]; then
