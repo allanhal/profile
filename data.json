@@ -38,10 +38,10 @@
     },
     {
       "title": "LinkedIn Analyser",
-      "description": "Scores a LinkedIn profile and ranks concrete fixes, with a small AI model running entirely in the browser",
+      "description": "Reads a public LinkedIn profile, scores it with a small JEV AI model running entirely in the browser (WebGPU or WebAssembly), and ranks concrete fixes into an exportable checklist",
       "preview": "images/preview/linkedin-analyser-preview.jpg",
       "tech": [
-        "llama.cpp",
+        "wllama",
         "Node.js",
         "Open Source",
         "pdf.js",
@@ -49,7 +49,7 @@
         "WebGPU"
       ],
       "repo": "https://github.com/allanhal/linkedin",
-      "live": "https://linkedin-analysis.allanpinheiro.com/"
+      "live": "https://linkedin.allanpinheiro.com/"
     },
     {
       "title": "Plataforma de Ranking",
