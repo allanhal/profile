@@ -125,7 +125,7 @@ function renderProjects(data) {
   // Footer
   const footer = document.createElement("div");
   footer.className = "terminal-footer";
-  footer.textContent = `${data.projects.length} projects loaded // ${new Date().getFullYear()} ${data.name}`;
+  footer.textContent = `${data.projects.length} projects loaded // self-hosted on a homelab in 🇧🇷 Brazil // ${new Date().getFullYear()} ${data.name}`;
   document.getElementById("content").appendChild(footer);
 }
 
