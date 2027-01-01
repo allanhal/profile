@@ -24,6 +24,19 @@
   ],
   "projects": [
     {
+      "title": "Cover Flow",
+      "description": "Apple's Cover Flow re-created in the browser: 3D album covers you flip through with drag, swipe, or arrow keys — no build step, no runtime dependencies",
+      "preview": "images/preview/coverflow-preview.jpg",
+      "tech": [
+        "JavaScript",
+        "CSS 3D",
+        "Zero dependencies",
+        "Open Source"
+      ],
+      "repo": "https://github.com/allanhal/coverFlow",
+      "live": "https://allanhal.github.io/coverFlow/"
+    },
+    {
       "title": "LinkedIn Analyser",
       "description": "Scores a LinkedIn profile and ranks concrete fixes, with a small AI model running entirely in the browser",
       "preview": "images/preview/linkedin-analyser-preview.jpg",
