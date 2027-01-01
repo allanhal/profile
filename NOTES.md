@@ -8,10 +8,10 @@
 - Deploy target: `DEPLOY_HOST` in untracked `.env` (never hardcode in repo).
 - Tests: `pnpm test` (node --test). Build: `pnpm build`.
 
-## 3D hero logo (in progress — local testing)
+## 3D hero logo (shipped — fa47fb7)
 - Goal: floating/animated 3D version of the option-04 logo (from github.com/allanhal/logo-lab,
   `option-04-3d-elements.html`) on the right side of the hero.
-- Done locally (NOT committed/deployed yet — user is testing):
+- Done:
   - `vendor/three.module.min.js` — Three.js r0.160.0 vendored (same version as logo-lab page).
   - `logo3d.js` — ES module ported from the logo-lab page: traces `>`/`AP` glyphs from the
     system monospace font (Moore boundary tracing), extrudes them, glowing blinking cursor bar.
@@ -19,7 +19,7 @@
     `prefers-reduced-motion` support, flat 2D blinking-cursor fallback if WebGL/tracing fails.
   - `index.html` — hero split into `#profile-main` (photo + info, rendered by index.js) and
     `.hero-logo-wrap` with `<canvas id="logo3d">`; loads `logo3d.js` as a module.
-  - `index.css` — `.profile-main` flex wrapper; logo 230x230 on the right; hidden on mobile (<=600px).
+  - `index.css` — `.profile-main` flex wrapper; logo 90x90 on the right; hidden on mobile (<=600px).
   - `build.mjs` — includes `logo3d.js` + collects `vendor/` (missing dirs tolerated).
   - `build.test.mjs` — fixture now copies `logo3d.js`.
   - `logo-preview.html` + `images/logo.svg`, `images/logo-detailed.svg` — static SVG variants
@@ -45,4 +45,12 @@
   * `build.test.mjs` — added: dist ships logo3d.js + vendor/three, dynamic import stays
     relative (resolves inside hashed dir), script tag rewritten.
   * Harnesses live in `harness/` (NOT test/ — node --test would treat them as test files).
-- Next: security audit (security-audit skill), then commit + `pnpm ship`.
+- SECURITY AUDIT (security-audit skill, diff-review mode vs origin/main): 16 changed files,
+  complete coverage; verdict 0 findings (gate exit 0). Reports in /tmp/profile-security-review/.
+- DEPLOY FIX: first `pnpm ship` failed (ENOENT /app/logo3d.js) — three explicit file lists
+  predated the new module: deploy.sh tar list, Dockerfile COPY line, .dockerignore allowlist.
+  All now include `logo3d.js` + `vendor/` (commit fa47fb7).
+- SHIPPED: commit d9abf6d (logo + tests) + fa47fb7 (deploy fix) pushed to origin/main;
+  `pnpm ship` OK. Live verified on homelab (192.168.0.118:3082): version.txt=fa47fb7,
+  assets/c5992b4b7b1a6c9e35e3/{logo3d.js (18KB), vendor/three.module.min.js (670KB)} served,
+  index.html has `<script type="module" src=".../logo3d.js">`.
