@@ -40,7 +40,7 @@ test("shares concurrent checks, caches results, refreshes expiry and rejects arb
   let calls = 0;
   let currentStatus = 503;
   const server = createStatusServer(["https://configured.test/", "https://configured.test/"], {
-    ttl: 40,
+    ttl: 200,
     check: async (url) => {
       calls++;
       await new Promise((resolve) => setTimeout(resolve, 10));
@@ -58,6 +58,10 @@ test("shares concurrent checks, caches results, refreshes expiry and rejects arb
     assert.equal((await fetch(base + "/api/live-status?url=http://127.0.0.1")).status, 404);
     assert.equal((await fetch(base + "/api/live-status", { method: "POST" })).status, 405);
     currentStatus = 200;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    const stale = await fetch(base + "/api/live-status").then((r) => r.json());
+    assert.equal(stale.links[0].status, 503);
+    assert.equal(calls, 2);
     await new Promise((resolve) => setTimeout(resolve, 50));
     const recovered = await fetch(base + "/api/live-status").then((r) => r.json());
     assert.equal(recovered.links[0].status, 200);

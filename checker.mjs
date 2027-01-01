@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
-export async function checkLink(url, timeout = 12000) {
+export async function checkLink(url, timeout = 8000) {
   try {
     const response = await fetch(url, {
       method: "GET",
@@ -18,7 +18,7 @@ export async function checkLink(url, timeout = 12000) {
   }
 }
 
-export function createStatusServer(urls, { ttl = 300000, check = checkLink } = {}) {
+export function createStatusServer(urls, { ttl = 900000, check = checkLink } = {}) {
   let cached;
   let expires = 0;
   let pending;
@@ -34,6 +34,11 @@ export function createStatusServer(urls, { ttl = 300000, check = checkLink } = {
     return cached;
   }
 
+  function scheduleRefresh() {
+    pending ??= refresh().finally(() => { pending = undefined; });
+    return pending;
+  }
+
   return createServer(async (request, response) => {
     response.setHeader("Cache-Control", "no-store");
     response.setHeader("Content-Type", "application/json");
@@ -47,9 +52,12 @@ export function createStatusServer(urls, { ttl = 300000, check = checkLink } = {
       return;
     }
     try {
-      if (!cached || Date.now() >= expires) {
-        pending ??= refresh().finally(() => { pending = undefined; });
-        await pending;
+      if (!cached) {
+        // Cold start: the first visitor waits for the initial check.
+        await scheduleRefresh();
+      } else if (Date.now() >= expires) {
+        // Stale-while-revalidate: serve last known status now, refresh in background.
+        scheduleRefresh();
       }
       response.end(JSON.stringify(cached));
     } catch {
