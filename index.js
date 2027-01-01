@@ -72,7 +72,7 @@ function renderProfile(data) {
 
   el.innerHTML = `
     <div class="profile-photo-wrap">
-      <img class="profile-photo" id="profile-photo" src="${data.photo}" alt="${data.name}" onclick="togglePhoto()" />
+      <img class="profile-photo" id="profile-photo" src="${data.photo}" alt="${data.name}" />
     </div>
     <div class="profile-info">
       <h1 class="profile-name">${data.name}</h1>
@@ -81,6 +81,7 @@ function renderProfile(data) {
       <div class="profile-links">${linksHtml}</div>
     </div>
   `;
+  document.getElementById("profile-photo").addEventListener("click", togglePhoto);
 }
 
 // ===== Render Projects =====
@@ -95,10 +96,10 @@ function renderProjects(data) {
     const tags = proj.tech.map((t) => `<span class="tag">${t}</span>`).join("");
 
     const repoLink = proj.repo
-      ? `<a href="${proj.repo}" target="_blank" class="row-link" onclick="event.stopPropagation()">source</a>`
+      ? `<a href="${proj.repo}" target="_blank" class="row-link">source</a>`
       : "";
     const liveLink = proj.live
-      ? `<a data-live-url="${proj.live}" target="_blank" rel="noopener noreferrer" class="row-link" aria-disabled="true" tabindex="-1" title="Checking live site" onclick="event.stopPropagation()">live [checking]</a>`
+      ? `<a data-live-url="${proj.live}" target="_blank" rel="noopener noreferrer" class="row-link" aria-disabled="true" tabindex="-1" title="Checking live site">live [checking]</a>`
       : "";
 
     row.innerHTML = `
@@ -117,6 +118,7 @@ function renderProjects(data) {
     `;
 
     row.addEventListener("click", () => togglePreview(idx));
+    row.querySelectorAll("a").forEach((link) => link.addEventListener("click", (event) => event.stopPropagation()));
     grid.appendChild(row);
   });
 

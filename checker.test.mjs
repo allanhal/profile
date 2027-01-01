@@ -20,6 +20,12 @@ test("checks GET status, follows redirects, and reports failures and timeouts", 
     if (request.url === "/slow") return;
     if (request.url === "/redirect") {
       response.writeHead(302, { Location: "/ok" }).end();
+    } else if (request.url === "/loop") {
+      response.writeHead(302, { Location: "/loop" }).end();
+    } else if (request.url === "/to-internal") {
+      response.writeHead(302, { Location: "http://192.168.1.1/admin" }).end();
+    } else if (request.url === "/to-metadata") {
+      response.writeHead(302, { Location: "https://169.254.169.254/latest/meta-data/" }).end();
     } else {
       response.writeHead(request.method === "HEAD" ? 405 : request.url === "/ok" ? 200 : 503).end();
     }
@@ -30,6 +36,9 @@ test("checks GET status, follows redirects, and reports failures and timeouts", 
     assert.equal((await checkLink(base + "/redirect")).status, 200);
     assert.equal((await checkLink(base + "/down")).status, 503);
     assert.equal((await checkLink(base + "/slow", 30)).status, null);
+    assert.equal((await checkLink(base + "/loop")).status, 302);
+    assert.equal((await checkLink(base + "/to-internal")).status, null);
+    assert.equal((await checkLink(base + "/to-metadata")).status, null);
   } finally {
     await close(origin);
   }

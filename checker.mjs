@@ -1,18 +1,68 @@
 import { createServer } from "node:http";
+import { lookup } from "node:dns/promises";
+import { isIP } from "node:net";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 
+const MAX_REDIRECTS = 5;
+
+function isPrivateIPv4(ip) {
+  const [a, b] = ip.split(".").map(Number);
+  return (
+    a === 0 || a === 10 || a === 127 || a >= 224 ||
+    (a === 100 && b >= 64 && b <= 127) ||
+    (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168)
+  );
+}
+
+function isPrivateAddress(ip) {
+  if (ip.includes(":")) {
+    const lower = ip.toLowerCase();
+    if (lower === "::" || lower === "::1" || /^f[cefd]/.test(lower)) return true;
+    const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(lower);
+    return mapped ? isPrivateIPv4(mapped[1]) : false;
+  }
+  return isPrivateIPv4(ip);
+}
+
+// A redirect target is only fetched when it is https (or loopback http for local
+// test servers) and never resolves to a private or link-local address.
+async function safeTarget(raw) {
+  let url;
+  try { url = new URL(raw); } catch { return null; }
+  if (url.username || url.password) return null;
+  const host = url.hostname.replace(/^\[|\]$/g, "");
+  if (url.protocol === "http:") {
+    return host === "127.0.0.1" || host === "::1" || host === "localhost" ? url : null;
+  }
+  if (url.protocol !== "https:") return null;
+  const addresses = isIP(host) ? [host] : (await lookup(host, { all: true })).map((entry) => entry.address);
+  return addresses.length && !addresses.some(isPrivateAddress) ? url : null;
+}
+
 export async function checkLink(url, timeout = 8000) {
   try {
-    const response = await fetch(url, {
-      method: "GET",
-      redirect: "follow",
-      signal: AbortSignal.timeout(timeout),
-      headers: { "User-Agent": "Portfolio-Link-Checker/1.0" },
-    });
-    const status = response.status;
-    await response.body?.cancel();
-    return { url, status };
+    let target = await safeTarget(url);
+    if (!target) return { url, status: null };
+    for (let hop = 0; ; hop++) {
+      const response = await fetch(target, {
+        method: "GET",
+        redirect: "manual",
+        signal: AbortSignal.timeout(timeout),
+        headers: { "User-Agent": "Portfolio-Link-Checker/1.0" },
+      });
+      const status = response.status;
+      const location = response.headers.get("location");
+      await response.body?.cancel();
+      if (status >= 300 && status < 400 && location && hop < MAX_REDIRECTS) {
+        target = await safeTarget(new URL(location, target).href);
+        if (!target) return { url, status: null };
+        continue;
+      }
+      return { url, status };
+    }
   } catch {
     return { url, status: null };
   }
