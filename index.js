@@ -155,8 +155,8 @@ async function updateLiveLinks() {
     const url = link.dataset.liveUrl;
     const status = results.get(url);
     const available = status === 200;
-    link.textContent = `live [${status ?? "unavailable"}]`;
-    link.title = status ? `HTTP ${status}` : "Could not reach live site";
+    link.textContent = available ? "live" : `live [${status ?? "unavailable"}]`;
+    link.title = available ? "Live site up" : status ? `HTTP ${status}` : "Could not reach live site";
     link.setAttribute("aria-disabled", String(!available));
     if (available) {
       link.href = url;

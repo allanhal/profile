@@ -65,3 +65,6 @@
 - LIVE URL FIX (717c108): Meeting Helper `live` pointed at meetinghelper.vercel.app (402,
   grayed out in UI). helper's GitHub homepage + homelab tunnel now serve
   https://helper.allanpinheiro.com/ (200, verified via /api/live-status). URL updated.
+- LIVE LABEL (index.js): up sites now show plain "live" instead of "live [200]" (title
+  tooltip says "Live site up"); failures keep grayed "live [<status>|unavailable]".
+  Pinned in checker.test.mjs.

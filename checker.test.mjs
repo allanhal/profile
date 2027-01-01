@@ -111,6 +111,7 @@ test("live links stay disabled for errors, enable only on 200, and recover on la
   await context.updateLiveLinks();
   assert.equal(links[0].href, links[0].dataset.liveUrl);
   assert.equal(links[0].attributes.get("aria-disabled"), "false");
+  assert.equal(links[0].textContent, "live");
   assert.equal(links[1].href, undefined);
   assert.equal(links[1].textContent, "live [503]");
   assert.equal(links[2].textContent, "live [unavailable]");
