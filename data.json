@@ -24,17 +24,30 @@
   ],
   "projects": [
     {
-      "title": "Cover Flow",
-      "description": "Apple's Cover Flow re-created in the browser: 3D album covers you flip through with drag, swipe, or arrow keys — no build step, no runtime dependencies",
-      "preview": "images/preview/coverflow-preview.jpg",
+      "title": "Estante Pinus Fortaleza",
+      "description": "3D preview for wood shelf for selling",
+      "preview": "images/preview/estante-pinus-fortaleza.jpg",
       "tech": [
-        "JavaScript",
-        "CSS 3D",
-        "Zero dependencies",
+        "Lucide Icons",
+        "React",
+        "Threejs"
+      ],
+      "repo": "https://github.com/allanhal/estante-pinus",
+      "live": "https://www.estantepinusfortaleza.com.br/"
+    },
+    {
+      "title": "CS2 Stats",
+      "description": "CS2 stats platform for crews: match demos are read locally on your PC and only stats are sent — match history, per-player performance, map radar and hall of fame",
+      "preview": "images/preview/cs2stats-preview.jpg",
+      "tech": [
+        "Next.js",
+        "React",
+        "Node.js",
+        "PostgreSQL",
         "Open Source"
       ],
-      "repo": "https://github.com/allanhal/coverFlow",
-      "live": "https://allanhal.github.io/coverFlow/"
+      "repo": "https://github.com/allanhal/cs2stats",
+      "live": "https://cs2.allanpinheiro.com/"
     },
     {
       "title": "LinkedIn Analyser",
@@ -50,20 +63,6 @@
       ],
       "repo": "https://github.com/allanhal/linkedin",
       "live": "https://linkedin.allanpinheiro.com/"
-    },
-    {
-      "title": "Plataforma de Ranking",
-      "description": "White-label ranking platform where a group votes on its members by category and attribute, like the Mix dos Campeões CS2 crew",
-      "preview": "images/preview/rank-mix-dos-campeoes-preview.jpg",
-      "tech": [
-        "Clerk",
-        "Neon Postgres",
-        "Next.js",
-        "React",
-        "Tailwind",
-        "TypeScript"
-      ],
-      "live": "https://rank.allanpinheiro.com/mix-dos-campeoes"
     },
     {
       "title": "Meeting Helper",
@@ -82,16 +81,31 @@
       "live": "https://meetinghelper.vercel.app/"
     },
     {
-      "title": "Estante Pinus Fortaleza",
-      "description": "3D preview for wood shelf for selling",
-      "preview": "images/preview/estante-pinus-fortaleza.jpg",
+      "title": "Cover Flow",
+      "description": "Apple's Cover Flow re-created in the browser: 3D album covers you flip through with drag, swipe, or arrow keys — no build step, no runtime dependencies",
+      "preview": "images/preview/coverflow-preview.jpg",
       "tech": [
-        "Lucide Icons",
-        "React",
-        "Threejs"
+        "JavaScript",
+        "CSS 3D",
+        "Zero dependencies",
+        "Open Source"
       ],
-      "repo": "https://github.com/allanhal/estante-pinus",
-      "live": "https://www.estantepinusfortaleza.com.br/"
+      "repo": "https://github.com/allanhal/coverFlow",
+      "live": "https://allanhal.github.io/coverFlow/"
+    },
+    {
+      "title": "Plataforma de Ranking",
+      "description": "White-label ranking platform where a group votes on its members by category and attribute, like the Mix dos Campeões CS2 crew",
+      "preview": "images/preview/rank-mix-dos-campeoes-preview.jpg",
+      "tech": [
+        "Clerk",
+        "Neon Postgres",
+        "Next.js",
+        "React",
+        "Tailwind",
+        "TypeScript"
+      ],
+      "live": "https://rank.allanpinheiro.com/mix-dos-campeoes"
     },
     {
       "title": "Precos Imoveis Fortaleza",
