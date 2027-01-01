@@ -411,6 +411,11 @@ a {
   filter: brightness(1) saturate(1);
 }
 
+/* Only clickable when the live site answered 200. */
+.project-preview-img.live {
+  cursor: pointer;
+}
+
 /* ===== Footer ===== */
 .terminal-footer {
   font-size: 0.65rem;

@@ -89,10 +89,17 @@ test("live links stay disabled for errors, enable only on 200, and recover on la
     setAttribute(key, value) { this.attributes.set(key, value); },
     removeAttribute(key) { this.attributes.delete(key); if (key === "href") delete this.href; },
   }));
+  const classes = new Set();
+  const previews = [{
+    dataset: { previewUrl: "https://ok.test/" },
+    classList: { toggle(name, on) { on ? classes.add(name) : classes.delete(name); } },
+  }];
   let statuses = [200, 503, null];
   let fail = false;
   const context = {
-    document: { querySelectorAll: () => links },
+    document: {
+      querySelectorAll: (selector) => (selector === "[data-live-url]" ? links : previews),
+    },
     AbortSignal,
     fetch: async () => {
       if (fail) throw new Error("API offline");
@@ -107,13 +114,18 @@ test("live links stay disabled for errors, enable only on 200, and recover on la
   assert.equal(links[1].href, undefined);
   assert.equal(links[1].textContent, "live [503]");
   assert.equal(links[2].textContent, "live [unavailable]");
+  assert.equal(previews[0].dataset.available, "true");
+  assert.ok(classes.has("live"));
   statuses = [404, 200, 200];
   await context.updateLiveLinks();
   assert.equal(links[0].href, undefined);
   assert.equal(links[0].attributes.get("tabindex"), "-1");
   assert.equal(links[1].href, links[1].dataset.liveUrl);
   assert.equal(links[1].attributes.has("tabindex"), false);
+  assert.equal(previews[0].dataset.available, "false");
+  assert.ok(!classes.has("live"));
   fail = true;
   await context.updateLiveLinks();
   assert.ok(links.every((link) => !link.href && link.attributes.get("aria-disabled") === "true"));
+  assert.equal(previews[0].dataset.available, "false");
 });

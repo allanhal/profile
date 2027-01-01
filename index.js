@@ -112,13 +112,21 @@ function renderProjects(data) {
         <div class="project-row-meta">${tags}</div>
         <div class="project-row-links">${repoLink}${liveLink}</div>
         <div class="project-expanded" id="preview-${idx}">
-          <img class="project-preview-img" src="${proj.preview}" alt="${proj.title} preview" loading="lazy" />
+          <img class="project-preview-img"${proj.live ? ` data-preview-url="${proj.live}"` : ""} src="${proj.preview}" alt="${proj.title} preview" loading="lazy" />
         </div>
       </div>
     `;
 
     row.addEventListener("click", () => togglePreview(idx));
     row.querySelectorAll("a").forEach((link) => link.addEventListener("click", (event) => event.stopPropagation()));
+    const preview = row.querySelector("[data-preview-url]");
+    if (preview) {
+      preview.addEventListener("click", (event) => {
+        if (preview.dataset.available !== "true") return;
+        event.stopPropagation();
+        window.open(preview.dataset.previewUrl, "_blank", "noopener");
+      });
+    }
     grid.appendChild(row);
   });
 
@@ -157,6 +165,12 @@ async function updateLiveLinks() {
       link.removeAttribute("href");
       link.setAttribute("tabindex", "-1");
     }
+  });
+
+  document.querySelectorAll("[data-preview-url]").forEach((img) => {
+    const available = results.get(img.dataset.previewUrl) === 200;
+    img.dataset.available = String(available);
+    img.classList.toggle("live", available);
   });
 }
 
