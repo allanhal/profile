@@ -191,7 +191,7 @@
     },
     {
       "title": "OSINT BR",
-      "description": "Map-based location intelligence tool using multiple data sources",
+      "description": "Map-based location intelligence for Fortaleza: neighborhood search and boundary navigation on an interactive Leaflet map, place search through a server-side Google Places proxy, and a Postgres-backed cache",
       "preview": "images/preview/osint-preview.jpg",
       "tech": [
         "Leaflet",
@@ -202,7 +202,7 @@
         "TypeScript"
       ],
       "repo": null,
-      "live": "https://osint-br.vercel.app/"
+      "live": "https://osint.allanpinheiro.com/"
     }
   ]
 }

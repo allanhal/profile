@@ -68,3 +68,21 @@
 - LIVE LABEL (index.js): up sites now show plain "live" instead of "live [200]" (title
   tooltip says "Live site up"); failures keep grayed "live [<status>|unavailable]".
   Pinned in checker.test.mjs.
+
+## OSINT BR entry refresh (2027-01-01)
+- data.json: OSINT BR `live` -> https://osint.allanpinheiro.com/ (homelab tunnel; the old
+  osint-br.vercel.app is 402/dead, same Vercel situation as Meeting Helper). Description
+  refreshed to match the current project: Fortaleza neighborhood search + boundary navigation,
+  server-side Google Places proxy, Postgres-backed cache.
+- `repo` stays null: github.com/allanhal/osint is private (GitHub API 404), so linking it in
+  the public portfolio would 404 for visitors.
+- tests 20 pass, build OK. Shipped via `pnpm ship`.
+- DNS caveat: osint.allanpinheiro.com is a new Cloudflare record. Public DNS resolves it
+  (8.8.8.8 -> 104.21.78.223 / 172.67.137.221) and it serves 200, but this machine's resolver
+  had a cached NXDOMAIN (node lookup ENOTFOUND). The homelab checker does fresh lookups so it
+  should resolve there; if the link briefly shows "live [unavailable]" it self-heals within
+  the checker refresh TTL (15 min).
+- OPEN: user said "put it below the latest 'live' site". Left OSINT at the bottom of the list
+  (it was already last). "The latest 'live' site" is ambiguous — most likely the `live`
+  screen-sharing site (live.allanpinheiro.com), which is NOT in the portfolio. Confirm with the
+  user whether to add `live` and place OSINT below it, or move OSINT below a specific entry.
