@@ -1,0 +1,13 @@
+{
+  "name": "profile",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ship": "bash deploy.sh",
+    "test": "node --test",
+    "build": "node build.mjs",
+    "checker": "node checker.mjs",
+    "purge": "python3 cache.py purge",
+    "cache:configure": "python3 cache.py configure"
+  }
+}

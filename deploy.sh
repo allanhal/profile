@@ -8,7 +8,24 @@ if [[ -n "$(git status --porcelain)" ]]; then
   revision="${revision}-dirty"
 fi
 
-python3 cache.py check
+cloudflare_ready() {
+  python3 - <<'EOF'
+import sys
+sys.path.insert(0, '.')
+try:
+    from cache import settings
+    s = settings()
+    sys.exit(0 if s.get('CLOUDFLARE_ZONE_ID') and s.get('CLOUDFLARE_API_TOKEN') else 1)
+except Exception:
+    sys.exit(1)
+EOF
+}
+
+if cloudflare_ready; then
+  python3 cache.py check
+else
+  echo "No Cloudflare credentials in .env; skipping cache check/purge."
+fi
 
 COPYFILE_DISABLE=1 tar --no-xattrs -czf - --exclude='.DS_Store' --exclude='._*' \
   index.html index.css index.js data.json images Dockerfile nginx.conf compose.yaml .dockerignore checker.mjs build.mjs |
@@ -16,4 +33,6 @@ COPYFILE_DISABLE=1 tar --no-xattrs -czf - --exclude='.DS_Store' --exclude='._*' 
 
 ssh -o BatchMode=yes "$host" "cd ~/profile && GIT_COMMIT='$revision' docker compose up -d --build web && docker compose restart checker"
 ssh -o BatchMode=yes "$host" 'set -e; cd ~/profile; port=$(sed -n "s/^PORT=//p" .env 2>/dev/null || true); port=${port:-3082}; for i in $(seq 1 30); do if wget -qO- "http://127.0.0.1:$port/version.txt"; then exit 0; fi; sleep 1; done; exit 1'
-python3 cache.py purge
+if cloudflare_ready; then
+  python3 cache.py purge
+fi
