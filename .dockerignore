@@ -1,0 +1,11 @@
+*
+!index.html
+!index.css
+!index.js
+!data.json
+!images/
+!images/**
+!nginx.conf
+!build.mjs
+images/**/.DS_Store
+images/**/._*
