@@ -54,3 +54,11 @@
   `pnpm ship` OK. Live verified on homelab (192.168.0.118:3082): version.txt=fa47fb7,
   assets/c5992b4b7b1a6c9e35e3/{logo3d.js (18KB), vendor/three.module.min.js (670KB)} served,
   index.html has `<script type="module" src=".../logo3d.js">`.
+## Meeting Helper entry refresh (2027-01-01)
+- data.json: synced "Meeting Helper" project with helper v1.1.2 (see helper/README + CHANGELOG).
+  * description: mic + system audio capture, live local Whisper transcription, real-time
+    Ollama Q&A, speaker-labelled transcript, session history, no cloud/API keys.
+  * tech: dropped "Windows" (project is macOS-only now; Windows build is pre-alpha per
+    helper git log) and "Gemma" (app is model-agnostic via Ollama); added SQLite, TypeScript.
+  * preview image unchanged (landing/public/screenshot.jpg is identical to existing preview).
+- tests 20 pass, build OK. Shipped via `pnpm ship`.

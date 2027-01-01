@@ -66,16 +66,16 @@
     },
     {
       "title": "Meeting Helper",
-      "description": "Open-source Electron app for AI meeting assistance with local real-time transcription and analysis, no cloud or subscription",
+      "description": "Open-source macOS desktop app that captures microphone + system audio, transcribes live with local Whisper, and detects questions in real time with Ollama — speaker-labelled transcript, session history, no cloud or API keys",
       "preview": "images/preview/meeting-helper-preview.jpg",
       "tech": [
         "Electron",
-        "Gemma",
         "macOS",
         "Ollama",
         "Open Source",
-        "Whisper",
-        "Windows"
+        "SQLite",
+        "TypeScript",
+        "Whisper"
       ],
       "repo": "https://github.com/allanhal/helper",
       "live": "https://meetinghelper.vercel.app/"
