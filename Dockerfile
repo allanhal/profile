@@ -1,7 +1,8 @@
 FROM node:24-alpine AS build
 WORKDIR /app
-COPY build.mjs index.html index.css index.js data.json ./
+COPY build.mjs index.html index.css index.js logo3d.js data.json ./
 COPY images/ ./images/
+COPY vendor/ ./vendor/
 ARG GIT_COMMIT=unknown
 RUN GIT_COMMIT="$GIT_COMMIT" node build.mjs
 

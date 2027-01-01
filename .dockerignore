@@ -2,10 +2,15 @@
 !index.html
 !index.css
 !index.js
+!logo3d.js
 !data.json
 !images/
 !images/**
+!vendor/
+!vendor/**
 !nginx.conf
 !build.mjs
 images/**/.DS_Store
 images/**/._*
+vendor/**/.DS_Store
+vendor/**/._*

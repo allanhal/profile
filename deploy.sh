@@ -33,7 +33,7 @@ else
 fi
 
 COPYFILE_DISABLE=1 tar --no-xattrs -czf - --exclude='.DS_Store' --exclude='._*' \
-  index.html index.css index.js data.json images Dockerfile nginx.conf compose.yaml .dockerignore checker.mjs build.mjs |
+  index.html index.css index.js logo3d.js data.json images vendor Dockerfile nginx.conf compose.yaml .dockerignore checker.mjs build.mjs |
   ssh -o BatchMode=yes "$host" 'mkdir -p ~/profile && tar xzf - -C ~/profile'
 
 ssh -o BatchMode=yes "$host" "cd ~/profile && GIT_COMMIT='$revision' docker compose up -d --build web && docker compose restart checker"
