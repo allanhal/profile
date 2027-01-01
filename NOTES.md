@@ -62,3 +62,6 @@
     helper git log) and "Gemma" (app is model-agnostic via Ollama); added SQLite, TypeScript.
   * preview image unchanged (landing/public/screenshot.jpg is identical to existing preview).
 - tests 20 pass, build OK. Shipped via `pnpm ship`.
+- LIVE URL FIX (717c108): Meeting Helper `live` pointed at meetinghelper.vercel.app (402,
+  grayed out in UI). helper's GitHub homepage + homelab tunnel now serve
+  https://helper.allanpinheiro.com/ (200, verified via /api/live-status). URL updated.
